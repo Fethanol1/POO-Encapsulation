@@ -42,7 +42,10 @@ class Ordinateur:
         self.is_en_panne = valeur
 
     def set_ram(self, valeur):
-        self.get_ram = valeur
+        if valeur > 0:
+            self.get_ram = valeur
+            return(True)
+        return(False)
 
 pc1 = Ordinateur("PC01", 8)
 pc2 = Ordinateur("PC02", 16)
@@ -52,3 +55,6 @@ print(pc1)
 print(pc2)
 print(pc3)
 
+print(pc1.set_ram(16), pc1.get_ram)
+print(pc1.set_ram(-4), pc1.get_ram)
+print(pc1.set_ram(0), pc1.get_ram)

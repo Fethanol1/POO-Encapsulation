@@ -72,11 +72,31 @@ class salle:
                 poste_panne.append(pc._nom)
         return(poste_panne)
 
+    def ram_totale(self):
+        ram_total = 0
+        for pc in self._postes:
+            if len(self._postes) == 0:
+                print(None)
+            ram_total += pc._ram
+        return(ram_total)
+
+    def plus_puissant(self):
+        pc_plus_puissant = ""
+        ram_max = 0
+        for pc in self._postes:
+            if len(self._postes) == 0:
+                return(None)
+            if pc._ram > ram_max:
+                ram_max = pc._ram
+                pc_plus_puissant = pc._nom
+                return(pc_plus_puissant)
+            
 
 pc1 = Ordinateur("PC01", 8)
 pc2 = Ordinateur("PC02", 16)
 pc3 = Ordinateur("PC03", 4)  
 B204 = salle("B204", 3)
+B205 = salle("B205", 3)
 
 print(pc1)
 print(pc2)
@@ -94,6 +114,11 @@ print(B204.ajouter_postes(pc3), B204._postes)
 pc1.declarer_panne()
 pc2.declarer_panne()
 print(B204.poste_en_panne())
+
+print(B204.ram_totale())
+print(B204.plus_puissant())
+print(B205.plus_puissant())
+print(B205.ram_totale())
 
 
 

@@ -21,7 +21,7 @@ class Ordinateur:
     
     def ajouter_ram(self, go):
         if go > 0:
-            self.set_ram(self.get_ram + go) 
+            self.set_ram(self._ram + go) 
             return(True)
         else :
             return(False)
@@ -43,7 +43,7 @@ class Ordinateur:
 
     def set_ram(self, valeur):
         if valeur > 0:
-            self.get_ram = valeur
+            self._ram = valeur
             return(True)
         return(False)
 
@@ -55,6 +55,7 @@ print(pc1)
 print(pc2)
 print(pc3)
 
-print(pc1.set_ram(16), pc1.get_ram)
-print(pc1.set_ram(-4), pc1.get_ram)
-print(pc1.set_ram(0), pc1.get_ram)
+print(pc1.set_ram(16), pc1.get_ram())
+print(pc1.set_ram(-4), pc1.get_ram())
+print(pc1.set_ram(0), pc1.get_ram())
+

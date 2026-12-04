@@ -40,7 +40,7 @@ class Ordinateur:
         return(self._en_panne)
 
     def set_en_panne(self, valeur):
-        self.is_en_panne = valeur
+        self._en_panne = valeur
 
     def set_ram(self, valeur):
         if valeur > 0:
@@ -65,6 +65,13 @@ class salle:
         self._postes.append(postes)
         return(True)
 
+    def poste_en_panne(self):
+        poste_panne = []
+        for pc in self._postes:
+            if pc._en_panne == True:
+                poste_panne.append(pc._nom)
+        return(poste_panne)
+
 
 pc1 = Ordinateur("PC01", 8)
 pc2 = Ordinateur("PC02", 16)
@@ -83,6 +90,10 @@ print(B204.ajouter_postes(pc1), B204._postes)
 print(B204.ajouter_postes(pc2), B204._postes)
 print(B204.ajouter_postes(pc2), B204._postes)
 print(B204.ajouter_postes(pc3), B204._postes)
+
+pc1.declarer_panne()
+pc2.declarer_panne()
+print(B204.poste_en_panne())
 
 
 

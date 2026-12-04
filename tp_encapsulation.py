@@ -1,4 +1,3 @@
-from tp_encapsulation_poste import salle
 
 class Ordinateur:
     def __init__(self, nom, ram):
@@ -48,10 +47,29 @@ class Ordinateur:
             self._ram = valeur
             return(True)
         return(False)
+class salle:
+    def __init__(self, nom, capacite_max):
+        self._nom = nom
+        self._capacite_max = capacite_max
+        self._postes = []
+
+    def nombre_postes(self):
+        return(len(self._postes))
+
+    def ajouter_postes(self, postes):
+        if len(self._postes) >= self._capacite_max:
+                return(False)
+        for pc in self._postes:
+            if postes._nom == pc._nom:
+                return(False)
+        self._postes.append(postes)
+        return(True)
+
 
 pc1 = Ordinateur("PC01", 8)
 pc2 = Ordinateur("PC02", 16)
-pc3 = Ordinateur("PC03", 4)
+pc3 = Ordinateur("PC03", 4)  
+B204 = salle("B204", 3)
 
 print(pc1)
 print(pc2)
@@ -60,4 +78,11 @@ print(pc3)
 print(pc1.set_ram(16), pc1.get_ram())
 print(pc1.set_ram(-4), pc1.get_ram())
 print(pc1.set_ram(0), pc1.get_ram())
+ 
+print(B204.ajouter_postes(pc1), B204._postes)
+print(B204.ajouter_postes(pc2), B204._postes)
+print(B204.ajouter_postes(pc2), B204._postes)
+print(B204.ajouter_postes(pc3), B204._postes)
+
+
 

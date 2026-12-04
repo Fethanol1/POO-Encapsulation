@@ -1,3 +1,5 @@
+from tp_encapsulation_poste import salle
+
 class Ordinateur:
     def __init__(self, nom, ram):
         self._nom = nom 

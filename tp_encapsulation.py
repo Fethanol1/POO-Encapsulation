@@ -5,23 +5,23 @@ class Ordinateur:
         self._en_panne = False
 
     def __str__(self):
-        texte = self.get_nom + " (" + str(self.get_ram) + " Go)"
-        if self.is_en_panne == True:
+        texte = self.get_nom() + " (" + str(self.get_ram()) + " Go)"
+        if self.is_en_panne() == True:
             texte = texte + " - EN PANNE"
         return (texte)
 
     def declarer_panne(self):
-        self.is_en_panne = True
+        self.set_en_panne(True)
 
     def reparer(self):
-        self.is_en_panne = False
+        self.set_en_panne(False)
 
     def est_puissant(self):
-        return self.get_ram >= 16
+        return self.get_ram() >= 16
     
     def ajouter_ram(self, go):
         if go > 0:
-            self.get_ram += go
+            self.set_ram(self.get_ram + go) 
             return(True)
         else :
             return(False)
@@ -37,3 +37,18 @@ class Ordinateur:
 
     def is_en_panne(self):
         return(self._en_panne)
+
+    def set_en_panne(self, valeur):
+        self.is_en_panne = valeur
+
+    def set_ram(self, valeur):
+        self.get_ram = valeur
+
+pc1 = Ordinateur("PC01", 8)
+pc2 = Ordinateur("PC02", 16)
+pc3 = Ordinateur("PC03", 4)
+
+print(pc1)
+print(pc2)
+print(pc3)
+

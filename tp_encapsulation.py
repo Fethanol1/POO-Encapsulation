@@ -106,6 +106,14 @@ class salle:
         texte = texte + "En panne : " + str(self.nb_poste_en_panne())
         return(texte)
 
+    def reparer_tout(self):
+        for pc in self._postes:
+            if pc._en_panne == True:
+                pc._en_panne = False
+                return("Les postes sont réparés")
+        return("Aucun poste à réparer")
+        
+
 pc1 = Ordinateur("PC01", 8)
 pc2 = Ordinateur("PC02", 16)
 pc3 = Ordinateur("PC03", 4)  
@@ -135,4 +143,5 @@ print(B205.plus_puissant())
 print(B205.ram_totale())
 
 print(B204.rapport())
+print(B204.reparer_tout()) #Pour effet de passer l'attribut en_panne à False
 

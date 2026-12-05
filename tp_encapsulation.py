@@ -58,7 +58,8 @@ class salle:
 
     def ajouter_postes(self, postes):
         if len(self._postes) >= self._capacite_max:
-                return(False)
+                texte = postes._nom + " refuser"
+                return(texte)
         for pc in self._postes:
             if postes._nom == pc._nom:
                 return(False)
@@ -110,13 +111,16 @@ class salle:
         for pc in self._postes:
             if pc._en_panne == True:
                 pc._en_panne = False
-                return("Les postes sont réparés")
-        return("Aucun poste à réparer")
+                print(f"Le poste {pc._nom} est réparé")
+        return(True)
         
 
 pc1 = Ordinateur("PC01", 8)
 pc2 = Ordinateur("PC02", 16)
 pc3 = Ordinateur("PC03", 4)  
+pc4 = Ordinateur("PC04", 8) 
+pc5 = Ordinateur("PC05", 4) 
+pc6 = Ordinateur("PC06", 16) 
 B204 = salle("B204", 3)
 B205 = salle("B205", 3)
 
@@ -145,3 +149,15 @@ print(B205.ram_totale())
 print(B204.rapport())
 print(B204.reparer_tout()) #Pour effet de passer l'attribut en_panne à False
 
+B206 = salle("B206", 5)
+print(B206.ajouter_postes(pc1))
+print(B206.ajouter_postes(pc2))
+print(B206.ajouter_postes(pc3))
+print(B206.ajouter_postes(pc4))
+print(B206.ajouter_postes(pc5))
+print(B206.ajouter_postes(pc6))
+pc1.declarer_panne()
+pc2.declarer_panne()
+print(B206.rapport())
+B206.reparer_tout()
+print(B206.rapport())
